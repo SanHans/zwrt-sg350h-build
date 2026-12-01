@@ -43,6 +43,12 @@ jobs:
           cd ZWRT
           git log -1 --oneline
 
+      - name: Update and install feeds
+        working-directory: ZWRT
+        run: |
+          ./scripts/feeds update -a
+          ./scripts/feeds install -a
+
       - name: Configure SG350H
         working-directory: ZWRT
         run: |
